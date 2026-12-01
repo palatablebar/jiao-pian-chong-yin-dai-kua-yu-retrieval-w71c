@@ -1,0 +1,22 @@
+{
+  "revision": "cross-process-dictionary",
+  "effective": "2026-12-01T08:01:00Z",
+  "expected": "baseline",
+  "mode": "delta",
+  "rows": [
+    {
+      "id": "c41",
+      "label": "c-41",
+      "process": "slide",
+      "lab": "pier",
+      "certainty": 100
+    },
+    {
+      "id": "colour",
+      "label": "colour",
+      "process": "slide",
+      "lab": "*",
+      "certainty": 75
+    }
+  ]
+}

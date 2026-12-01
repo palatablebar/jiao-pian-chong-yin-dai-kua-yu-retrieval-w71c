@@ -1,0 +1,381 @@
+{
+  "effective": "2026-12-01T00:00:00Z",
+  "request": {
+    "label": "Ｃ－４１ colour 35mm no push",
+    "lab": "pier",
+    "dpi": 2400,
+    "at": "2026-12-01T08:00:00Z"
+  },
+  "degraded": {
+    "label": "mystery unmarked 35mm",
+    "lab": "pier",
+    "dpi": 2400,
+    "at": "2026-12-01T08:00:00Z"
+  },
+  "channels": {
+    "bag_notation": [
+      {
+        "id": "no",
+        "trigger": "no",
+        "action": "exclude",
+        "skip": 1
+      },
+      {
+        "id": "sans",
+        "trigger": "sans",
+        "action": "exclude",
+        "skip": 1
+      },
+      {
+        "id": "invalid-0",
+        "trigger": null,
+        "action": "exclude",
+        "skip": 1
+      },
+      {
+        "id": "expired-feed-0",
+        "trigger": "no",
+        "action": "exclude",
+        "skip": 1,
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-0",
+        "trigger": "no",
+        "action": "exclude",
+        "skip": 1
+      },
+      {
+        "id": "ambiguous-0",
+        "trigger": "no",
+        "action": "exclude",
+        "skip": 1,
+        "operation": "remove"
+      }
+    ],
+    "lab_aliases": [
+      {
+        "id": "c41",
+        "label": "c-41",
+        "process": "color",
+        "lab": "pier",
+        "certainty": 100
+      },
+      {
+        "id": "colour",
+        "label": "colour",
+        "process": "color",
+        "lab": "*",
+        "certainty": 75
+      },
+      {
+        "id": "push",
+        "label": "push",
+        "process": "push",
+        "lab": "*",
+        "certainty": 90
+      },
+      {
+        "id": "invalid-1",
+        "label": null,
+        "process": "color",
+        "lab": "pier",
+        "certainty": 100
+      },
+      {
+        "id": "expired-feed-1",
+        "label": "c-41",
+        "process": "color",
+        "lab": "pier",
+        "certainty": 100,
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-1",
+        "label": "c-41",
+        "process": "color",
+        "lab": "pier",
+        "certainty": 100
+      },
+      {
+        "id": "ambiguous-1",
+        "label": "c-41",
+        "process": "color",
+        "lab": "pier",
+        "certainty": 100,
+        "operation": "remove"
+      }
+    ],
+    "process_graph": [
+      {
+        "id": "colour-normal",
+        "origin": "color",
+        "target": "c41-standard",
+        "reversible": false,
+        "width": 35
+      },
+      {
+        "id": "color-slow",
+        "origin": "color",
+        "target": "color-hand",
+        "reversible": false,
+        "width": 35
+      },
+      {
+        "id": "cross",
+        "origin": "slide",
+        "target": "e6-low",
+        "reversible": false,
+        "width": 35
+      },
+      {
+        "id": "invalid-2",
+        "origin": null,
+        "target": "c41-standard",
+        "reversible": false,
+        "width": 35
+      },
+      {
+        "id": "expired-feed-2",
+        "origin": "color",
+        "target": "c41-standard",
+        "reversible": false,
+        "width": 35,
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-2",
+        "origin": "color",
+        "target": "c41-standard",
+        "reversible": false,
+        "width": 35
+      },
+      {
+        "id": "ambiguous-2",
+        "origin": "color",
+        "target": "c41-standard",
+        "reversible": false,
+        "width": 35,
+        "operation": "remove"
+      }
+    ],
+    "chemistry_options": [
+      {
+        "id": "c41-tray",
+        "process": "c41-standard",
+        "lab": "pier",
+        "tray": "c41a",
+        "available": true,
+        "frames": 48,
+        "turnaround": 2
+      },
+      {
+        "id": "color-hand",
+        "process": "color-hand",
+        "lab": "pier",
+        "tray": "hand1",
+        "available": true,
+        "frames": 40,
+        "turnaround": 8
+      },
+      {
+        "id": "slide-tray",
+        "process": "e6-low",
+        "lab": "pier",
+        "tray": "e6a",
+        "available": true,
+        "frames": 40,
+        "turnaround": 5
+      },
+      {
+        "id": "invalid-3",
+        "process": null,
+        "lab": "pier",
+        "tray": "c41a",
+        "available": true,
+        "frames": 48,
+        "turnaround": 2
+      },
+      {
+        "id": "expired-feed-3",
+        "process": "c41-standard",
+        "lab": "pier",
+        "tray": "c41a",
+        "available": true,
+        "frames": 48,
+        "turnaround": 2,
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-3",
+        "process": "c41-standard",
+        "lab": "pier",
+        "tray": "c41a",
+        "available": true,
+        "frames": 48,
+        "turnaround": 2
+      },
+      {
+        "id": "ambiguous-3",
+        "process": "c41-standard",
+        "lab": "pier",
+        "tray": "c41a",
+        "available": true,
+        "frames": 48,
+        "turnaround": 2,
+        "operation": "remove"
+      }
+    ],
+    "scan_constraints": [
+      {
+        "id": "color-scan",
+        "process": "c41-standard",
+        "scanner": "d01",
+        "width": 35,
+        "max_dpi": 4800,
+        "online": true
+      },
+      {
+        "id": "hand-scan",
+        "process": "color-hand",
+        "scanner": "d05",
+        "width": 35,
+        "max_dpi": 3200,
+        "online": true
+      },
+      {
+        "id": "slide-scan",
+        "process": "e6-low",
+        "scanner": "s04",
+        "width": 35,
+        "max_dpi": 3200,
+        "online": true
+      },
+      {
+        "id": "invalid-4",
+        "process": null,
+        "scanner": "d01",
+        "width": 35,
+        "max_dpi": 4800,
+        "online": true
+      },
+      {
+        "id": "expired-feed-4",
+        "process": "c41-standard",
+        "scanner": "d01",
+        "width": 35,
+        "max_dpi": 4800,
+        "online": true,
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-4",
+        "process": "c41-standard",
+        "scanner": "d01",
+        "width": 35,
+        "max_dpi": 4800,
+        "online": true
+      },
+      {
+        "id": "ambiguous-4",
+        "process": "c41-standard",
+        "scanner": "d01",
+        "width": 35,
+        "max_dpi": 4800,
+        "online": true,
+        "operation": "remove"
+      }
+    ],
+    "lab_ticket": [
+      {
+        "id": "c41-desk",
+        "process": "c41-standard",
+        "prefix": "C",
+        "desk": "tray-window",
+        "active": true
+      },
+      {
+        "id": "hand-desk",
+        "process": "color-hand",
+        "prefix": "H",
+        "desk": "manual-table",
+        "active": true
+      },
+      {
+        "id": "slide-desk",
+        "process": "e6-low",
+        "prefix": "E",
+        "desk": "slide-table",
+        "active": true
+      },
+      {
+        "id": "invalid-5",
+        "process": null,
+        "prefix": "C",
+        "desk": "tray-window",
+        "active": true
+      },
+      {
+        "id": "expired-feed-5",
+        "process": "c41-standard",
+        "prefix": "C",
+        "desk": "tray-window",
+        "active": true,
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-5",
+        "process": "c41-standard",
+        "prefix": "C",
+        "desk": "tray-window",
+        "active": true
+      },
+      {
+        "id": "ambiguous-5",
+        "process": "c41-standard",
+        "prefix": "C",
+        "desk": "tray-window",
+        "active": true,
+        "operation": "remove"
+      }
+    ]
+  },
+  "change": {
+    "channel": "lab_aliases",
+    "publication": {
+      "revision": "cross-process-dictionary",
+      "effective": "2026-12-01T08:01:00Z",
+      "expected": "baseline",
+      "mode": "delta",
+      "rows": [
+        {
+          "id": "c41",
+          "label": "c-41",
+          "process": "slide",
+          "lab": "pier",
+          "certainty": 100
+        },
+        {
+          "id": "colour",
+          "label": "colour",
+          "process": "slide",
+          "lab": "*",
+          "certainty": 75
+        }
+      ]
+    },
+    "rollback": {
+      "revision": "baseline",
+      "expected": "cross-process-dictionary",
+      "effective": "2026-12-01T08:02:00Z"
+    },
+    "after": "2026-12-01T08:01:00Z",
+    "restored": "2026-12-01T08:02:00Z"
+  }
+}
