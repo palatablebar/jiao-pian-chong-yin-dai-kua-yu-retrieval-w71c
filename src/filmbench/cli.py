@@ -32,6 +32,8 @@ def parser():
     history.add_argument('channel', choices=CHANNELS)
     receipt = commands.add_parser('receipt', help='read an existing decision receipt')
     receipt.add_argument('identifier')
+    bag = commands.add_parser('bag', help='inspect the stored rolls, work orders and open pending notes of a bag')
+    bag.add_argument('identifier')
     return root
 
 
@@ -46,6 +48,8 @@ def execute(options):
         return {'channel': options.channel, 'publications': store.history(options.channel)}
     if options.command == 'receipt':
         return store.receipt(options.identifier)
+    if options.command == 'bag':
+        return store.bag_state(options.identifier)
     return getattr(store, options.command)(options.channel, object_file(options.input))
 
 

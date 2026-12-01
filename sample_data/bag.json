@@ -1,0 +1,16 @@
+{
+  "bag": "B-2601",
+  "lab": "pier",
+  "dpi": 2400,
+  "at": "2026-12-01T08:00:00Z",
+  "rolls": [
+    {
+      "roll": "roll-1",
+      "label": "Ｃ－４１ colour 35mm no push"
+    },
+    {
+      "roll": "roll-2",
+      "label": "mystery unmarked 35mm"
+    }
+  ]
+}

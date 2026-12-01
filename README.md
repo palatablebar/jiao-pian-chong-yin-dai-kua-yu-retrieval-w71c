@@ -19,11 +19,13 @@ docker compose exec -T app python -m pytest -q
 ```sh
 curl -sS http://127.0.0.1:18427/health
 curl -sS http://127.0.0.1:18427/api/route-film -H 'Content-Type: application/json' --data-binary @sample_data/request.json
+curl -sS http://127.0.0.1:18427/api/route-film -H 'Content-Type: application/json' --data-binary @sample_data/bag.json
 docker compose exec -T app python -m filmbench.cli route-film --input sample_data/degraded.json
+docker compose exec -T app python -m filmbench.cli bag B-2601
 docker compose exec -T app python -m filmbench.cli history lab_aliases
 ```
 
-API 规格在 `/openapi.json`，交互文档在 `/docs`。版本发布和撤销文件位于 `sample_data/`，通过 `publish lab_aliases sample_data/publish.json` 或 `rollback lab_aliases sample_data/rollback.json` 提交。演示文件是固定日期的业务回放，查询换版后的情况要把请求的 `at` 改为相应生效时点。`review lab_aliases sample_data/publish.json` 可在发布前查看实际变更行、隔离记录，以及每个属性的前后分布。`receipt <标识>` 按标识回查审计回执。
+API 规格在 `/openapi.json`，交互文档在 `/docs`。带 `bag` 袋号和 `rolls` 列表的请求按一袋多卷处理：逐卷定工艺出工单，回执每卷都有结果，整袋只给一个取件时间；暂无法出单的卷留下待补说明，凭袋号重跑同袋补齐时不重复出单。详见[袋级规则](docs/SPEC.md#一袋多卷)。版本发布和撤销文件位于 `sample_data/`，通过 `publish lab_aliases sample_data/publish.json` 或 `rollback lab_aliases sample_data/rollback.json` 提交。演示文件是固定日期的业务回放，查询换版后的情况要把请求的 `at` 改为相应生效时点。`review lab_aliases sample_data/publish.json` 可在发布前查看实际变更行、隔离记录，以及每个属性的前后分布。`receipt <标识>` 按标识回查审计回执。
 
 服务默认绑定到本机。接入共享环境时由调用方提供身份认证，并限制发布、撤销和回执读取权限。
 

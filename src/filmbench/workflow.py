@@ -44,6 +44,11 @@ def summarize(result):
             'quarantined': {stage['channel']: stage['quarantined'] for stage in result['trace'] if stage['quarantined']}}
 
 
+def bag_sample():
+    source = Path(__file__).resolve().parents[2] / 'sample_data' / 'bag.json'
+    return json.loads(source.read_text(encoding='utf-8'))
+
+
 def demonstration():
     sample = fixture()
     with TemporaryDirectory(prefix='service-demo-') as directory:
@@ -62,4 +67,13 @@ def demonstration():
         degraded = store.decide(dirty_request)
         return {'service': TITLE, 'baseline': summarize(baseline), 'publication': update,
                 'changed': summarize(changed), 'rollback': reversal,
-                'restored': summarize(restored), 'degraded': summarize(degraded)}
+                'restored': summarize(restored), 'degraded': summarize(degraded),
+                'bag': demonstration_bag(store, bag_sample())}
+
+
+def demonstration_bag(store, request):
+    first = store.decide(request)
+    complete = store.decide({'bag': first['bag'], 'at': first['at'],
+                             'supplements': {request['rolls'][1]['roll']: request['rolls'][0]['label']}})
+    return {'opened': summarize(first), 'completed': summarize(complete),
+            'state': store.bag_state(first['bag'])}

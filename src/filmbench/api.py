@@ -53,6 +53,11 @@ def decision(request: dict):
     return store().decide(request)
 
 
+@app.get('/api/bags/{bag}')
+def bag_state(bag: str):
+    return store().bag_state(bag)
+
+
 @app.post('/api/channels/{channel}/browse')
 def browse(channel: str, options: dict):
     return store().browse(channel, options)
